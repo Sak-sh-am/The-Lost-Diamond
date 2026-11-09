@@ -1,0 +1,268 @@
+{
+  "model_version": 1,
+  "level": 1,
+  "title": "The Lost Diamond - Level 1: Crime Scene",
+
+  "level_rules": {
+    "min_clues": 7,
+    "min_suspects": 3
+  },
+
+  "variables": {
+    "thief": {
+      "question": "Who stole the diamond?",
+      "short": "Culprit",
+      "domain": [
+        {"id": "alex",  "label": "Alex",  "detail": "Security Guard"},
+        {"id": "blair", "label": "Blair", "detail": "Museum Curator"},
+        {"id": "casey", "label": "Casey", "detail": "Maintenance Worker"},
+        {"id": "drew",  "label": "Drew",  "detail": "Private Collector"}
+      ]
+    },
+    "theft_time": {
+      "question": "When was it stolen?",
+      "short": "Time",
+      "domain": [
+        {"id": "before_845", "label": "Before 8:45 PM",  "detail": "While guests were still leaving"},
+        {"id": "845_900",    "label": "8:45\u20139:00 PM", "detail": "Before the blackout"},
+        {"id": "900_915",    "label": "9:00\u20139:15 PM", "detail": "During the blackout"}
+      ]
+    },
+    "entry_route": {
+      "question": "Which route was used to reach the gallery?",
+      "short": "Route",
+      "domain": [
+        {"id": "main_door",        "label": "Main Door",         "detail": "Front entrance, lobby and archway"},
+        {"id": "gallery_window",   "label": "Gallery Window",    "detail": "From outside, through the window"},
+        {"id": "service_corridor", "label": "Service Corridor",  "detail": "Staff door SC-2"}
+      ]
+    },
+    "access_card_user": {
+      "question": "Who used card M-07 at door SC-2 at 8:53 PM?",
+      "short": "Card user",
+      "domain": [
+        {"id": "alex",  "label": "Alex",  "detail": "Security Guard"},
+        {"id": "blair", "label": "Blair", "detail": "Museum Curator"},
+        {"id": "casey", "label": "Casey", "detail": "Card's registered owner"},
+        {"id": "drew",  "label": "Drew",  "detail": "Private Collector"}
+      ]
+    }
+  },
+
+  "evidence": {
+    "empty_case":          {"class": "confirmed",  "title": "The Empty Display Case"},
+    "window_latch":        {"class": "confirmed",  "title": "The Gallery Window"},
+    "footprints_gallery":  {"class": "unverified", "title": "Muddy Prints Under the Window"},
+    "sc2_door":            {"class": "confirmed",  "title": "Service Door SC-2"},
+    "camera_log":          {"class": "confirmed",  "title": "Camera Outage Record"},
+    "access_log":          {"class": "confirmed",  "title": "Door Access Log"},
+    "security_notes":      {"class": "statement",  "title": "Alex's Patrol Notes"},
+    "perimeter_log":       {"class": "confirmed",  "title": "Entrance & Perimeter Log"},
+    "visitor_log":         {"class": "confirmed",  "title": "Visitor Sign-In Book"},
+    "footprints_storage":  {"class": "unverified", "title": "Boot Prints in the Storage Room"},
+    "torn_fabric":         {"class": "unverified", "title": "Torn Blue Fabric"},
+    "generator_report":    {"class": "confirmed",  "title": "Generator Controller Printout"},
+
+    "st_alex_post":        {"class": "statement", "title": "Alex: where he was"},
+    "st_alex_cameras":     {"class": "statement", "title": "Alex: the cameras"},
+    "st_alex_keys":        {"class": "statement", "title": "Alex: the case keys"},
+    "st_alex_breakroom":   {"class": "statement", "title": "Alex: the staff-room stop"},
+    "st_blair_archive":    {"class": "statement", "title": "Blair: the Archive"},
+    "st_blair_keys":       {"class": "statement", "title": "Blair: the case keys"},
+    "st_blair_drew":       {"class": "statement", "title": "Blair: about Drew"},
+    "st_blair_revised":    {"class": "statement", "title": "Blair: revised timing"},
+    "st_casey_generator":  {"class": "statement", "title": "Casey: the generator room"},
+    "st_casey_card":       {"class": "statement", "title": "Casey: his access card"},
+    "st_casey_alex":       {"class": "statement", "title": "Casey: when Alex arrived"},
+    "st_casey_mud":        {"class": "statement", "title": "Casey: the mud"},
+    "st_casey_jacket":     {"class": "statement", "title": "Casey: the jacket"},
+    "st_drew_left":        {"class": "statement", "title": "Drew: leaving the museum"},
+    "st_drew_motive":      {"class": "statement", "title": "Drew: the diamond"},
+    "st_drew_blair":       {"class": "statement", "title": "Drew: Blair at the door"}
+  },
+
+  "constraints": [
+    {
+      "id": "K01_camera_last_frame",
+      "kind": "hard",
+      "requires": ["camera_log"],
+      "rule": {"type": "allowed", "var": "theft_time", "values": ["845_900", "900_915"]},
+      "reason": "The gallery camera's last frame (8:51 PM) still shows the diamond in its case, so it was not taken before 8:45 PM."
+    },
+    {
+      "id": "K02_front_entrance_closed",
+      "kind": "hard",
+      "requires": ["perimeter_log"],
+      "rule": {"type": "implies", "if": {"entry_route": "main_door"}, "then": {"theft_time": ["before_845"]}},
+      "reason": "The Main Door sensor and lobby camera show nobody came in or crossed the archway after 8:42 PM, so the front entrance could only have been used before 8:45 PM."
+    },
+    {
+      "id": "K03_window_sealed",
+      "kind": "hard",
+      "requires": ["window_latch"],
+      "rule": {"type": "allowed", "var": "entry_route", "values": ["main_door", "service_corridor"]},
+      "reason": "The Gallery Window is painted shut and its seal is unbroken, so nobody came through it."
+    },
+    {
+      "id": "K04_sc2_single_swipe",
+      "kind": "hard",
+      "requires": ["access_log", "sc2_door"],
+      "rule": {"type": "same", "if": {"entry_route": "service_corridor"}, "a": "thief", "b": "access_card_user"},
+      "reason": "Door SC-2 admits one person per swipe, and the only swipe all evening was card M-07 at 8:53 PM. Whoever came in through the Service Corridor must be the person who used that card."
+    },
+    {
+      "id": "K05_drew_no_way_back",
+      "kind": "hard",
+      "requires": ["visitor_log", "perimeter_log"],
+      "rule": {"type": "implies", "if": {"thief": "drew", "theft_time": ["845_900", "900_915"]}, "then": {"entry_route": ["gallery_window"]}},
+      "reason": "Drew signed out at 8:41 PM and never came back through the Main Door or the loading dock, and visitor badges open no staff doors. After 8:45 PM only the Gallery Window could have let him back in."
+    },
+    {
+      "id": "K06_drew_not_card_user",
+      "kind": "hard",
+      "requires": ["visitor_log", "perimeter_log", "window_latch"],
+      "rule": {"type": "forbid", "pattern": {"access_card_user": "drew"}},
+      "reason": "To swipe SC-2 you must already be inside the Staff Corridor. Drew left at 8:41 PM, no outside door reopened and the window is sealed, so he cannot have been there at 8:53 PM."
+    },
+
+    {
+      "id": "S01_case_key",
+      "kind": "soft",
+      "requires": ["empty_case"],
+      "leans":  [{"var": "thief", "value": "alex"},  {"var": "thief", "value": "blair"}],
+      "doubts": [{"var": "thief", "value": "casey"}, {"var": "thief", "value": "drew"}],
+      "text": "The case was opened cleanly with a key, and the plate names the Curator and the Head of Security as key holders. That makes Alex and Blair likelier and Casey and Drew less likely, but keys can be lent, taken or copied, so nobody is ruled out."
+    },
+    {
+      "id": "S02_gallery_prints",
+      "kind": "soft",
+      "requires": ["footprints_gallery"],
+      "leans": [{"var": "entry_route", "value": "gallery_window"}, {"var": "thief", "value": "drew"}],
+      "doubts": [],
+      "text": "Smooth-soled dress-shoe prints lead from under the window to the case, which would point to an outsider coming in through the window. But mud can be tracked in by anyone, at any time.",
+      "conflict_note": "The gallery prints seem to point to the window and to a dress-shoe wearer, but confirmed evidence rules those out. The prints were probably tracked in by guests, or left to mislead."
+    },
+    {
+      "id": "S03_storage_prints",
+      "kind": "soft",
+      "requires": ["footprints_storage"],
+      "leans": [{"var": "entry_route", "value": "service_corridor"}, {"var": "thief", "value": "casey"}],
+      "doubts": [],
+      "text": "Work-boot prints run from the loading dock through the Storage Room toward the Staff Corridor. Work boots suggest maintenance staff, but delivery crews wear them too and nobody knows when the trail was made."
+    },
+    {
+      "id": "S04_blue_fabric",
+      "kind": "soft",
+      "requires": ["torn_fabric"],
+      "leans":  [{"var": "entry_route", "value": "service_corridor"}, {"var": "thief", "value": "alex"}, {"var": "thief", "value": "blair"}],
+      "doubts": [{"var": "thief", "value": "casey"}],
+      "text": "Dark-blue wool-blend cloth snagged near the service route. Wool suiting is not work denim, so Casey is a little less likely, while a guard's uniform or a curator's blazer could both match. A scrap proves nothing on its own."
+    },
+    {
+      "id": "S05_cameras_before_blackout",
+      "kind": "soft",
+      "requires": ["camera_log", "generator_report"],
+      "leans": [{"var": "theft_time", "value": "845_900"}],
+      "doubts": [],
+      "text": "The cameras were cut at 8:51 PM, nine minutes before the genuine power fault at 9:00 PM. A thief who relied on the blackout would not have needed to cut the cameras first, so the theft was probably already under way. This is an inference, not proof."
+    },
+    {
+      "id": "S06_card_owner",
+      "kind": "soft",
+      "requires": ["access_log"],
+      "leans": [{"var": "access_card_user", "value": "casey"}],
+      "doubts": [],
+      "text": "Card M-07 is registered to Casey, which makes him the simplest explanation for the swipe. But a card log shows whose card was used, not who was holding it."
+    },
+    {
+      "id": "S07_alex_note_diamond",
+      "kind": "soft",
+      "requires": ["security_notes"],
+      "leans": [],
+      "doubts": [{"var": "theft_time", "value": "before_845"}],
+      "text": "Alex's notebook says the case was secure at 8:48 PM. If that is true, the theft was not before 8:45 PM. It is only his own word, so it casts doubt but proves nothing."
+    }
+  ],
+
+  "contradictions": [
+    {
+      "id": "X01_alex_generator_time",
+      "type": "statement_vs_fact",
+      "subject": "st_alex_post",
+      "against": ["generator_report"],
+      "text": "Alex says he went to the generator at about 8:50 PM, but the generator-room door log shows his card entering at 9:09 PM. About 19 minutes are unaccounted for."
+    },
+    {
+      "id": "X02_alex_cameras",
+      "type": "statement_vs_fact",
+      "subject": "st_alex_cameras",
+      "against": ["camera_log", "generator_report"],
+      "text": "Alex says the cameras died with the blackout. The camera log shows the feed was cut at 8:51 PM, nine minutes before the power fault at 9:00 PM."
+    },
+    {
+      "id": "X03_blair_archive_card",
+      "type": "statement_vs_fact",
+      "subject": "st_blair_archive",
+      "against": ["access_log"],
+      "text": "Blair says she was in the Archive from 8:30 PM, yet her card first opened the Archive door at 8:44 PM."
+    },
+    {
+      "id": "X04_blair_archive_escort",
+      "type": "statement_vs_fact",
+      "subject": "st_blair_archive",
+      "against": ["visitor_log"],
+      "text": "Blair says she was in the Archive from 8:30 PM and never left, but the visitor book shows her escorting Drew out at 8:41 PM."
+    },
+    {
+      "id": "X05_casey_service_door",
+      "type": "statement_vs_fact",
+      "subject": "st_casey_generator",
+      "against": ["access_log"],
+      "text": "Casey says he never went near the gallery, yet his card M-07 opened service door SC-2 at 8:53 PM. Either he is mistaken or someone else was holding his card."
+    },
+    {
+      "id": "X06_alex_vs_casey",
+      "type": "statement_vs_statement",
+      "subject": "st_alex_post",
+      "against": ["st_casey_alex"],
+      "text": "Alex says he was at the generator from about 8:50 PM. Casey says Alex only turned up around 9:10 PM. One of them is wrong, and the door log may settle it."
+    },
+    {
+      "id": "X07_blair_vs_drew",
+      "type": "statement_vs_statement",
+      "subject": "st_blair_archive",
+      "against": ["st_drew_blair"],
+      "text": "Blair says she never left the Archive after 8:30 PM, but Drew says she walked him to the door around 8:41 PM. Only one account can be right."
+    }
+  ],
+
+  "corroborations": [
+    {
+      "id": "C01_drew_exit",
+      "statement": "st_drew_left",
+      "facts": ["visitor_log"],
+      "partial": false,
+      "text": "The visitor book confirms Drew signed out at 8:41 PM, as he says."
+    },
+    {
+      "id": "C02_casey_entry",
+      "statement": "st_casey_generator",
+      "facts": ["generator_report"],
+      "partial": true,
+      "text": "The generator-room door log confirms Casey's card entered at 8:38 PM, but exits aren't logged, so it can't show he stayed there."
+    }
+  ],
+
+  "claims": [
+    {"statement": "st_alex_post",       "targets": [{"var": "thief", "value": "alex"}],  "stance": "clears",    "text": "Alex says he was at the generator from about 8:50 PM."},
+    {"statement": "st_alex_cameras",    "targets": [{"var": "theft_time", "value": "900_915"}], "stance": "neutral", "text": "Alex says the cameras died with the blackout, implying the theft happened in the dark."},
+    {"statement": "st_blair_archive",   "targets": [{"var": "thief", "value": "blair"}], "stance": "clears",    "text": "Blair says she was in the Archive and never left."},
+    {"statement": "st_blair_drew",      "targets": [{"var": "thief", "value": "drew"}],  "stance": "points_to", "text": "Blair says Drew has long wanted the Star and took refusals badly."},
+    {"statement": "st_casey_generator", "targets": [{"var": "thief", "value": "casey"}, {"var": "access_card_user", "value": "casey"}], "stance": "clears", "text": "Casey says he stayed in the generator room and never went near the gallery."},
+    {"statement": "st_casey_card",      "targets": [{"var": "access_card_user", "value": "casey"}], "stance": "neutral", "text": "Casey says his card hangs in his jacket on a hook while he works, where others could reach it."},
+    {"statement": "st_casey_jacket",    "targets": [{"var": "access_card_user", "value": "casey"}], "stance": "clears", "text": "Casey says he was at the panel at 8:53 PM and thinks someone took his card."},
+    {"statement": "st_drew_left",       "targets": [{"var": "thief", "value": "drew"}],  "stance": "clears",    "text": "Drew says he left at about 8:40 PM."},
+    {"statement": "st_drew_motive",     "targets": [{"var": "thief", "value": "drew"}],  "stance": "neutral",   "text": "Drew admits he has wanted the Star for fifteen years."},
+    {"statement": "st_drew_blair",      "targets": [{"var": "thief", "value": "blair"}], "stance": "neutral",   "text": "Drew says Blair left him at the door and hurried to the Archive."}
+  ]
+}

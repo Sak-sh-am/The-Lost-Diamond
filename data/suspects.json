@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "suspects": [
+    {
+      "id": "alex",
+      "name": "Alex",
+      "role": "Security Guard",
+      "color": "#3a5f9e",
+      "lead": "Has access to the security systems and says he was checking a generator problem.",
+      "motive": "Knows the building's weak points. Money trouble is hinted at, but unproven.",
+      "opportunity": "Controls the cameras and door records, and carries a case key.",
+      "intro": [
+        "Detective. Dreadful business: the Star, gone on my watch.",
+        "Ask what you need. I want this cleared up as much as you do."
+      ],
+      "topics": [
+        {
+          "id": "alex_where", "label": "Where were you at nine?", "requires": [],
+          "lines": [
+            "I was on the desk until just before ten to nine. Casey radioed about a fault on the generator, so I went to check.",
+            "I stayed there until the lights came back."
+          ],
+          "grants": ["st_alex_post"]
+        },
+        {
+          "id": "alex_cameras", "label": "What happened to the cameras?", "requires": [],
+          "lines": [
+            "The blackout killed them. Everything on that circuit went dark at nine.",
+            "I never touched the system. Why would I?"
+          ],
+          "grants": ["st_alex_cameras"]
+        },
+        {
+          "id": "alex_keys", "label": "Who can open the display case?", "requires": [],
+          "lines": [
+            "Two keys: Blair's and mine. They're issued and logged. Mine never leaves my belt.",
+            "You can check that with Blair."
+          ],
+          "grants": ["st_alex_keys"]
+        },
+        {
+          "id": "alex_press_generator", "label": "The generator log has you arriving at 9:09...", "requires": ["generator_report"],
+          "lines": [
+            "Nine-oh-nine? Is that what the printout says?",
+            "...All right. I stopped in the staff room first. A few minutes. I'm sure it was only a few minutes.",
+            "I didn't think it mattered. The lights were already out by then."
+          ],
+          "grants": ["st_alex_breakroom"]
+        },
+        {
+          "id": "alex_press_cameras", "label": "The gallery cameras died at 8:51...", "requires": ["camera_log"],
+          "lines": [
+            "Eight fifty-one? That's before the blackout.",
+            "I... didn't know. Nobody told me the feed had dropped earlier."
+          ],
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "blair",
+      "name": "Blair",
+      "role": "Museum Curator",
+      "color": "#8e2f4a",
+      "lead": "Knows the diamond's display arrangements and says she was working in the Archive.",
+      "motive": "The museum's finances are rumoured to be shaky; the Star is insured for a fortune.",
+      "opportunity": "Holds a case key and knows every corner of the museum.",
+      "intro": [
+        "Please, mind the case. I can't stop looking at it.",
+        "Forty years of this museum's history, and tonight, this."
+      ],
+      "topics": [
+        {
+          "id": "blair_where", "label": "Where were you tonight?", "requires": [],
+          "lines": [
+            "In the Archive, cataloguing the spring acquisitions. I was there from half past eight and never left until the lights went out.",
+            "I came out when I heard Alex shouting."
+          ],
+          "grants": ["st_blair_archive"]
+        },
+        {
+          "id": "blair_keys", "label": "Who holds the case keys?", "requires": [],
+          "lines": [
+            "Only Alex and myself. Mine is on a chain round my neck. It has not left me.",
+            "Anyone else would need to take one from us."
+          ],
+          "grants": ["st_blair_keys"]
+        },
+        {
+          "id": "blair_drew", "label": "Tell me about Drew.", "requires": [],
+          "lines": [
+            "Drew has wanted the Star for fifteen years. We refused every offer, and he took it badly.",
+            "But he left before the blackout. I'm quite sure of that."
+          ],
+          "grants": ["st_blair_drew"]
+        },
+        {
+          "id": "blair_press_visitor", "label": "The visitor book shows you walked Drew out at 8:41...", "requires": ["visitor_log"],
+          "lines": [
+            "Ah. Yes. I did walk him to the door. I went straight to the Archive afterwards.",
+            "So perhaps a quarter to nine, not half past eight. I lose track of time when I work."
+          ],
+          "grants": ["st_blair_revised"]
+        },
+        {
+          "id": "blair_press_access", "label": "The access log has your card at the Archive door at 8:44...", "requires": ["access_log"],
+          "lines": [
+            "Then that's when I went in. I did say I lose track of time.",
+            "I was in the Archive, Detective. All the time that mattered."
+          ],
+          "grants": ["st_blair_revised"]
+        }
+      ]
+    },
+    {
+      "id": "casey",
+      "name": "Casey",
+      "role": "Maintenance Worker",
+      "color": "#d98b2b",
+      "lead": "Has access to the electrical rooms and service corridors and says he was fixing the lighting.",
+      "motive": "Underpaid and overworked. Nothing concrete connects him to the diamond.",
+      "opportunity": "Knows the service route and the building's wiring better than anyone.",
+      "intro": [
+        "Mind the cables, Detective. Been a long night.",
+        "I fixed your blackout, if that counts for anything."
+      ],
+      "topics": [
+        {
+          "id": "casey_where", "label": "Where were you?", "requires": [],
+          "lines": [
+            "Generator room, from 8:38. Circuit 4 kept flickering, so I was testing it.",
+            "The whole board tripped at nine. I got it back on around ten past.",
+            "Never went near the gallery, if that's what you're asking."
+          ],
+          "grants": ["st_casey_generator"]
+        },
+        {
+          "id": "casey_card", "label": "Tell me about your access card.", "requires": [],
+          "lines": [
+            "M-07? It's on me. Well, in my jacket. Company rule: jackets off near live panels.",
+            "So it hangs on the hook outside the generator room with the card in the pocket. I never thought twice about it."
+          ],
+          "grants": ["st_casey_card"]
+        },
+        {
+          "id": "casey_night", "label": "Did you see anything unusual?", "requires": [],
+          "lines": [
+            "Alex came hammering on the door around nine-ten, shouting about the cameras. Before that, nothing.",
+            "Oh, and somebody tracked mud all through Storage. Not me. I wipe my boots."
+          ],
+          "grants": ["st_casey_alex", "st_casey_mud"]
+        },
+        {
+          "id": "casey_press_access", "label": "Your card opened SC-2 at 8:53...", "requires": ["access_log"],
+          "lines": [
+            "The service door? At eight fifty-three? I was at the panel, I swear.",
+            "...The jacket. It was on the hook. Somebody must have taken the card out of it."
+          ],
+          "grants": ["st_casey_jacket"]
+        },
+        {
+          "id": "casey_press_boots", "label": "The boot prints in the Storage Room...", "requires": ["footprints_storage"],
+          "lines": [
+            "Half the crews wear these boots. Check the dock sign-in sheet, not me.",
+            "And I'd know if I'd walked mud into the corridor. I'm the one who mops it."
+          ],
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "drew",
+      "name": "Drew",
+      "role": "Private Collector",
+      "color": "#555a66",
+      "lead": "Has a strong interest in acquiring the diamond and says he left before the incident.",
+      "motive": "Fifteen years of refused offers. The strongest motive of the four.",
+      "opportunity": "Was a guest at the private viewing, so he knows the layout, but says he had left.",
+      "intro": [
+        "Detective. I came straight back when the museum phoned.",
+        "I imagine I'm first on your list. Ask away."
+      ],
+      "topics": [
+        {
+          "id": "drew_left", "label": "When did you leave?", "requires": [],
+          "lines": [
+            "About twenty to nine. Blair walked me out after the private viewing. I signed the book and went to my car.",
+            "I was nowhere near the museum until you people called me back."
+          ],
+          "grants": ["st_drew_left"]
+        },
+        {
+          "id": "drew_star", "label": "What does the diamond mean to you?", "requires": [],
+          "lines": [
+            "Fifteen years I've wanted the Star. I've offered the museum a fortune. They always said no.",
+            "But if I wanted to steal it, I'd hardly do it on a night my name is on the guest list."
+          ],
+          "grants": ["st_drew_motive"]
+        },
+        {
+          "id": "drew_blair", "label": "Who did you see on your way out?", "requires": [],
+          "lines": [
+            "Blair, mostly. She walked me to the door and said she needed to get to the Archive. In a hurry, I thought.",
+            "The guard was at his desk, and I heard Casey on the radio about a generator fault."
+          ],
+          "grants": ["st_drew_blair"]
+        },
+        {
+          "id": "drew_press_prints", "label": "Dress-shoe prints under the gallery window...", "requires": ["footprints_gallery"],
+          "lines": [
+            "Every guest wore wet dress shoes tonight. It poured. I walked that gallery for an hour.",
+            "Ask the cleaners. I'd bet they haven't mopped since seven."
+          ],
+          "grants": []
+        },
+        {
+          "id": "drew_press_log", "label": "The visitor book backs up your story.", "requires": ["visitor_log"],
+          "lines": [
+            "Then we agree. I'd rather the police checked every door record too.",
+            "Check mine. Check everyone's."
+          ],
+          "grants": []
+        }
+      ]
+    }
+  ],
+  "statements": {
+    "st_alex_post":      {"suspect": "alex",  "text": "I left the desk around 8:50 to check the generator, and stayed there until the lights came back."},
+    "st_alex_cameras":   {"suspect": "alex",  "text": "The cameras died with the blackout. I never touched the system."},
+    "st_alex_keys":      {"suspect": "alex",  "text": "Only Blair and I hold case keys. Mine never leaves my belt."},
+    "st_alex_breakroom": {"suspect": "alex",  "text": "I stopped in the staff room first, for 'a few minutes', before the generator."},
+    "st_blair_archive":  {"suspect": "blair", "text": "I was in the Archive from 8:30 and never left until the lights went out."},
+    "st_blair_keys":     {"suspect": "blair", "text": "Only Alex and I hold case keys. Mine has not left me."},
+    "st_blair_drew":     {"suspect": "blair", "text": "Drew has wanted the Star for fifteen years and took our refusals badly, but he left before the blackout."},
+    "st_blair_revised":  {"suspect": "blair", "text": "I walked Drew to the door and went straight to the Archive: 'a quarter to nine, not half past eight'."},
+    "st_casey_generator":{"suspect": "casey", "text": "I was in the generator room from 8:38 until the power was back, and never went near the gallery."},
+    "st_casey_card":     {"suspect": "casey", "text": "My card hangs in my jacket on the hook outside the generator room while I work."},
+    "st_casey_alex":     {"suspect": "casey", "text": "Alex didn't turn up until around 9:10, well after the blackout began."},
+    "st_casey_mud":      {"suspect": "casey", "text": "The mud in the Storage Room isn't mine. I wipe my boots."},
+    "st_casey_jacket":   {"suspect": "casey", "text": "I was at the panel at 8:53. Somebody must have taken the card from my jacket."},
+    "st_drew_left":      {"suspect": "drew",  "text": "I left at about twenty to nine, signed out, and went to my car."},
+    "st_drew_motive":    {"suspect": "drew",  "text": "I've wanted the Star for fifteen years, but I wouldn't steal it on a night my name is on the guest list."},
+    "st_drew_blair":     {"suspect": "drew",  "text": "Blair walked me out and said she had to get to the Archive."}
+  }
+}

@@ -1,0 +1,18 @@
+
+# Godot generated cache
+.godot/
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE files
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

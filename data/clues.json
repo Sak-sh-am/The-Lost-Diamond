@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "classes": {
+    "confirmed":  {"label": "Confirmed fact",         "short": "FACT",       "color": "#7fd6a0"},
+    "unverified": {"label": "Unverified observation", "short": "UNVERIFIED", "color": "#f0c35a"},
+    "statement":  {"label": "Statement",              "short": "CLAIM",      "color": "#8fb8e8"}
+  },
+  "rooms": {
+    "gallery":  "Main Gallery",
+    "security": "Security Desk",
+    "storage":  "Storage Room",
+    "corridor": "Staff Corridor",
+    "entrance": "Entrance Area"
+  },
+  "clues": [
+    {
+      "id": "empty_case",
+      "name": "The Empty Display Case",
+      "room": "gallery",
+      "class": "confirmed",
+      "links": ["thief"],
+      "summary": "Opened cleanly with a key. A plate names the Curator and Head of Security as key holders.",
+      "description": "The Star of Bellhaven's case stands open under its spotlight, the velvet cushion still dented where the diamond sat. The glass is intact and the lock shows no scratches or tool marks. It was opened properly, with a key. A small brass plate on the base reads: KEYS HELD BY - CURATOR / HEAD OF SECURITY.",
+      "details": [
+        "Glass undamaged; no tool marks on the lock",
+        "Opened with a key, not forced",
+        "Brass plate lists two key holders: the Curator and the Head of Security"
+      ],
+      "meaning": "Whoever did this had a key, or borrowed one. The two listed key holders are the likeliest, but keys can be lent, taken or copied.",
+      "limits": "It doesn't say when the case was opened, or how the thief reached the gallery."
+    },
+    {
+      "id": "window_latch",
+      "name": "The Gallery Window",
+      "room": "gallery",
+      "class": "confirmed",
+      "links": ["entry_route", "access_card_user"],
+      "summary": "Painted shut, seal unbroken, spider web undisturbed. Work order 2231.",
+      "description": "A tall sash window in the gallery's back wall, glowing with moonlight. Up close it is painted shut: the old paint skin is unbroken along every seam, the latch is rusted solid and a spider's web spans the sill, undisturbed. A maintenance tag is taped to the frame: WORK ORDER 2231 - SEALED, DO NOT OPEN.",
+      "details": [
+        "Paint seal unbroken along the whole frame",
+        "Rusted latch; undisturbed spider web on the sill",
+        "Maintenance tag: sealed, work order 2231"
+      ],
+      "meaning": "Nobody has opened this window in a very long time. It was not a way in or out.",
+      "limits": "It says nothing about the prints on the floor beneath it, or about any other route."
+    },
+    {
+      "id": "footprints_gallery",
+      "name": "Muddy Prints Under the Window",
+      "room": "gallery",
+      "class": "unverified",
+      "links": ["entry_route", "thief"],
+      "summary": "Smooth-soled prints run from the window to the case. Impossible to date.",
+      "description": "Muddy prints cross the parquet from beneath the window toward the display case. The soles are smooth, like dress shoes, perhaps size 43, and the mud is damp at the edges. But it rained all evening, and a hundred guests walked through this gallery.",
+      "details": [
+        "Smooth-soled shoe prints, roughly size 43",
+        "They start under the window and end near the case",
+        "Damp mud, but guests tracked rain through here all evening"
+      ],
+      "meaning": "It looks as though someone came in from outside through the window and walked to the case. Or someone wants it to look that way.",
+      "limits": "You can't tell when the prints were made or by whom. Guests wore wet shoes all night."
+    },
+    {
+      "id": "sc2_door",
+      "name": "Service Door SC-2",
+      "room": "gallery",
+      "class": "confirmed",
+      "links": ["entry_route", "thief", "access_card_user"],
+      "summary": "A one-person 'mantrap' door between the Staff Corridor and the gallery. Card required.",
+      "description": "A heavy steel door in the gallery's east wall, marked STAFF ONLY - SC-2. A card reader glows on the corridor side. A sign explains the lock: it is a single-person mantrap. One swipe admits one person; the door shuts and locks behind them. From the gallery it opens by push-button, and exits are not logged. In a power cut the lock fails closed.",
+      "details": [
+        "One swipe admits one person: no tailgating",
+        "Exit from the gallery by push-button (not logged)",
+        "Fails closed in a power cut",
+        "The only link between the Staff Corridor and the gallery"
+      ],
+      "meaning": "Anyone entering the gallery through here had to swipe a card, and each swipe lets in exactly one person.",
+      "limits": "It doesn't say whose card, or whether anyone actually used it tonight."
+    },
+    {
+      "id": "camera_log",
+      "name": "Camera Outage Record",
+      "room": "security",
+      "class": "confirmed",
+      "links": ["theft_time"],
+      "summary": "Gallery cameras lost 8:51 PM, restored 9:14 PM. Diamond still visible in the last frame.",
+      "description": "The camera recorder's event log. Gallery cameras G-1 to G-3: last recorded frame 8:51:40 PM, with the Star still in its case. Feed lost 8:51:41 PM; restored 9:14:05 PM. Log note: 'Group G offline - network link dropped. Cause: not recorded.' The lobby cameras sit on a separate recorder and ran all night.",
+      "details": [
+        "Gallery cameras offline: 8:51:41 PM to 9:14:05 PM",
+        "Last frame (8:51:40 PM): diamond still in the case",
+        "Cause of the outage: not recorded",
+        "Lobby cameras are on a separate recorder"
+      ],
+      "meaning": "The diamond was still there at 8:51 PM, so it was not taken before 8:45 PM. And the gallery cameras went dark about nine minutes before the blackout.",
+      "limits": "It doesn't say who cut the feed, or whether it was deliberate."
+    },
+    {
+      "id": "access_log",
+      "name": "Door Access Log",
+      "room": "security",
+      "class": "confirmed",
+      "links": ["entry_route", "thief", "access_card_user"],
+      "summary": "Only one swipe on SC-2 all evening: card M-07 (Casey) at 8:53 PM. Blair's card entered the Archive at 8:44.",
+      "description": "The door controller's printout for staff doors. 8:44:05 PM, Archive door, card B-02 (Blair). 8:53:20 PM, Service door SC-2, card M-07 (Casey, Maintenance). No other SC-2 swipes between 6:00 PM and 9:20 PM. Footer: 'Exits by push-button are not recorded.'",
+      "details": [
+        "8:44:05 PM - Archive door: card B-02 (Blair)",
+        "8:53:20 PM - SC-2: card M-07 (Casey)",
+        "SC-2: no other swipes between 6:00 and 9:20 PM"
+      ],
+      "meaning": "Only one card opened SC-2 all evening, at 8:53 PM: Casey's card, M-07. Blair's card entered the Archive at 8:44 PM.",
+      "limits": "A card log shows whose card was used, not whose hand was holding it."
+    },
+    {
+      "id": "security_notes",
+      "name": "Alex's Patrol Notes",
+      "room": "security",
+      "class": "statement",
+      "links": ["theft_time"],
+      "summary": "Alex's own notebook: case secure at 8:48; left his desk at 8:50 for the generator.",
+      "description": "Alex's notebook, in his own hand. 8:35 - last visitors out, front door locked. 8:48 - gallery round: case secure, diamond in place. 8:50 - Casey radioed about the generator; left desk to check. 9:00 - power out. 9:16 - back through lobby, case EMPTY. Called police 9:20.",
+      "details": [
+        "8:48 PM: case secure, diamond in place",
+        "8:50 PM: left desk to check the generator",
+        "9:16 PM: found the case empty; police called at 9:20"
+      ],
+      "meaning": "Alex says the diamond was safe at 8:48 PM. If that's true, it wasn't taken before 8:45 PM.",
+      "limits": "These are Alex's own notes: his word, not an independent record."
+    },
+    {
+      "id": "perimeter_log",
+      "name": "Entrance & Perimeter Log",
+      "room": "entrance",
+      "class": "confirmed",
+      "links": ["theft_time", "entry_route", "thief", "access_card_user"],
+      "summary": "Main Door and loading dock quiet after 8:41. Lobby camera: nobody crossed into the gallery 8:42 to 9:16.",
+      "description": "A panel beside the Main Door prints the night's door events. Main Door: opened 8:34 PM (last public visitors out) and 8:41 PM (private guest out); not again until 9:17 PM (alarm response). Loading-dock door: alarm armed 8:00 PM, no events until 9:18 PM. Lobby camera E-1 watches the gallery archway: nobody crossed it between 8:42 PM and 9:16 PM, when Alex came through.",
+      "details": [
+        "Main Door opened at 8:34 and 8:41 PM, then not until 9:17 PM",
+        "Loading-dock alarm: no events until 9:18 PM",
+        "Lobby camera E-1: nobody entered the gallery from the lobby between 8:42 and 9:16 PM"
+      ],
+      "meaning": "After 8:42 PM nobody came in through the front or the loading dock, and nobody walked from the lobby into the gallery. The front entrance could only have been used before 8:45 PM.",
+      "limits": "It doesn't cover the staff corridor, the window, or what happened before 8:42 PM."
+    },
+    {
+      "id": "visitor_log",
+      "name": "Visitor Sign-In Book",
+      "room": "entrance",
+      "class": "confirmed",
+      "links": ["thief", "theft_time", "entry_route", "access_card_user"],
+      "summary": "Drew signed out at 8:41 PM, escorted by 'B.' Visitor badges open public doors only.",
+      "description": "The reception book for tonight's private viewing. Entry V-03, Drew, collector: IN 7:30 PM, OUT 8:41 PM, badge returned. Escorted by: B. (Curator). A printed rule at the bottom of the page: 'Visitor badges open public doors only.'",
+      "details": [
+        "Drew: in 7:30 PM, out 8:41 PM, badge returned",
+        "Escorted out by 'B.' (the Curator)",
+        "Visitor badges open public doors only"
+      ],
+      "meaning": "Drew was out of the building at 8:41 PM, escorted out by the Curator, and his badge could not open staff doors.",
+      "limits": "It doesn't prove he found no other way back in. Only the door records can show that."
+    },
+    {
+      "id": "footprints_storage",
+      "name": "Boot Prints in the Storage Room",
+      "room": "storage",
+      "class": "unverified",
+      "links": ["entry_route", "thief"],
+      "summary": "Lugged work-boot prints run from the loading dock to the Staff Corridor door. Age unknown.",
+      "description": "A trail of mud, heavy lugged boot soles, leads from the loading-dock door across the storage room to the door of the Staff Corridor. Some prints are cracked and dry; a few look fresher. It is the standard tread of maintenance boots, but half the delivery crews wear the same.",
+      "details": [
+        "Lugged work-boot tread",
+        "Starts at the loading-dock door, ends at the corridor door",
+        "Mixed ages: some dry, some fresher"
+      ],
+      "meaning": "Someone in work boots walked from outside, through storage, toward the Staff Corridor, which is the way to the service door.",
+      "limits": "You can't say who, or when. Maintenance staff and delivery crews walk this route every day."
+    },
+    {
+      "id": "torn_fabric",
+      "name": "Torn Blue Fabric",
+      "room": "storage",
+      "class": "unverified",
+      "links": ["entry_route", "thief"],
+      "summary": "A scrap of dark-blue wool blend snagged on a crate near the corridor door.",
+      "description": "A scrap of dark-blue wool-blend cloth, snagged on a splintered crate corner beside the door to the Staff Corridor. It is about the size of a thumbnail, with a fine pale thread running through the weave. It looks recently torn.",
+      "details": [
+        "Dark-blue wool blend, not denim or canvas",
+        "Fine pale thread woven through",
+        "Snagged at hip height beside the corridor door"
+      ],
+      "meaning": "Someone brushed past this crate in a blue woollen garment: suiting or a uniform, not work denim.",
+      "limits": "Many garments could match. Nothing proves whose it is or when it was torn."
+    },
+    {
+      "id": "generator_report",
+      "name": "Generator Controller Printout",
+      "room": "corridor",
+      "class": "confirmed",
+      "links": ["theft_time"],
+      "summary": "Genuine overload trip at 9:00:12, hand-reset at 9:10:48. Casey's card in at 8:38, Alex's at 9:09.",
+      "description": "A printout pinned to the maintenance board. 9:00:12 PM, main breaker tripped: overload, Circuit 4 (emergency-lighting test). No tamper flags. 9:10:48 PM, breaker reset by hand at panel F-3. Generator Room door reader: card M-07 in at 8:38 PM; card A-01 in at 9:09 PM.",
+      "details": [
+        "Power fault 9:00:12 PM: genuine overload, no tampering",
+        "Power restored by hand at 9:10:48 PM",
+        "Generator Room door: Casey's card in at 8:38 PM, Alex's at 9:09 PM"
+      ],
+      "meaning": "The blackout was a real fault, from 9:00 to 9:11 PM. Casey went into the generator room at 8:38 PM; Alex only arrived at 9:09 PM.",
+      "limits": "Exits aren't logged, so it can't show who stayed in the room."
+    }
+  ]
+}

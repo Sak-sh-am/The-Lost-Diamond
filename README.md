@@ -2,7 +2,7 @@
 
 An isometric 2D detective mystery for Windows, built with **Godot 4** (GDScript) and **Python 3**.
 You investigate a stolen diamond in Bellhaven's Royal Museum. The mystery is built on a real
-**Constraint Satisfaction Problem (CSP)**: you identify the variables, track what each clue allows or
+**Constraint Satisfaction Problem (CSP)**: you identify the variables , track what each clue allows or
 forbids, and combine the evidence yourself. The game never solves the case for you.
 
 This is **Level 1 only**. The code is organised so Levels 2 and 3 can be added without rewriting it.
